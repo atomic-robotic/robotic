@@ -1,0 +1,20 @@
+# وابستگی‌ها
+node_modules/
+
+# متغیرهای محیطی و اسرار
+.env
+.env.*
+!.env.example
+
+# دیتابیس محلی (dev)
+data/
+*.sqlite
+*.sqlite3
+
+# لاگ و خروجی‌ها
+*.log
+npm-debug.log*
+
+# سیستمی
+.DS_Store
+Thumbs.db

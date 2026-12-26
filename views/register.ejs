@@ -1,0 +1,88 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span> <span>ثبت‌نام</span>
+      </nav>
+      <h1>📝 ثبت‌نام دانش‌آموزان</h1>
+      <p>با ثبت‌نام، شناسه اختصاصی می‌گیرید و می‌توانید در مسابقات انجمن شرکت کنید. اطلاعات شما مستقیماً برای مدیر ارسال می‌شود.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-narrow">
+
+      <!-- کارت ثبت‌نام‌شده (وقتی قبلاً ثبت‌نام کرده باشد) -->
+      <div class="register-card" id="regDone" hidden>
+        <div class="register-done">
+          <div class="register-done-icon">✅</div>
+          <h2>ثبت‌نام شما انجام شد</h2>
+          <p class="muted">این شناسه را نگه دارید؛ با آن می‌توانید در مسابقات شرکت کنید.</p>
+
+          <div class="register-info">
+            <div class="reg-row"><span>نام و نام خانوادگی</span><b id="doneName">—</b></div>
+            <div class="reg-row"><span>مدرسه</span><b id="doneSchool">—</b></div>
+            <div class="reg-row"><span>پایه تحصیلی</span><b id="doneGrade">—</b></div>
+            <div class="reg-row"><span>شماره موبایل</span><b id="donePhone" dir="ltr">—</b></div>
+            <div class="reg-row reg-code"><span>شناسه اختصاصی</span><b id="doneCode" dir="ltr">—</b></div>
+          </div>
+
+          <div class="register-actions">
+            <a class="btn btn-primary" href="/contests">مشاهده مسابقات و شرکت</a>
+            <button class="btn btn-ghost" type="button" id="regLogout">خروج از ثبت‌نام</button>
+          </div>
+          <p class="muted register-hint">«خروج» برای پاک شدن اطلاعات از این دستگاه است (مثلاً کامپیوتر مشترک).</p>
+        </div>
+      </div>
+
+      <!-- فرم ثبت‌نام -->
+      <div class="register-card" id="regFormCard">
+        <form class="register-form" id="registerForm" novalidate>
+          <h2>فرم ثبت‌نام</h2>
+          <p class="muted">همه فیلدها الزامی است.</p>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>نام</span>
+              <input type="text" name="firstName" id="firstName" required maxlength="60" placeholder="مثال: محمد" autocomplete="given-name">
+            </label>
+            <label class="field">
+              <span>نام خانوادگی</span>
+              <input type="text" name="lastName" id="lastName" required maxlength="60" placeholder="مثال: رضایی" autocomplete="family-name">
+            </label>
+            <label class="field">
+              <span>نام مدرسه</span>
+              <input type="text" name="school" id="school" required maxlength="120" placeholder="مثال: دبیرستان شهید بهشتی">
+            </label>
+            <label class="field">
+              <span>پایه تحصیلی</span>
+              <input type="text" name="grade" id="grade" required maxlength="40" placeholder="مثال: دهم">
+            </label>
+            <label class="field field-full">
+              <span>شماره موبایل</span>
+              <input type="tel" name="phone" id="phone" required maxlength="11" inputmode="numeric"
+                     dir="ltr" placeholder="09123456789" autocomplete="tel">
+            </label>
+          </div>
+
+          <div class="form-alert" id="regError" hidden></div>
+
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="regSubmit">
+            ثبت‌نام و دریافت شناسه
+          </button>
+        </form>
+      </div>
+
+      <div class="notice notice-info" style="margin-top:1.4rem">
+        <span>ℹ️</span>
+        <p>پس از ثبت‌نام، برای شرکت در هر مسابقه کافی است وارد صفحه آن مسابقه شوید و دکمه «شرکت در مسابقه» را بزنید؛ اطلاعات ثبت‌نام شما خودکار برای مدیر ارسال می‌شود.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

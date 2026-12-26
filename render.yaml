@@ -1,0 +1,29 @@
+# ────────────────────────────────────────────────────────────
+# Render Blueprint — سامانه انجمن رباتیک انرژی اتمی
+# با اتصال ریپوی GitHub به Render، این فایل خودکار اجرا می‌شود:
+#   ساخت Web Service + اتصال به دیتابیس Neon + Deploy با هر Push
+# ────────────────────────────────────────────────────────────
+services:
+  - type: web
+    name: robotics-association
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false          # از دیتابیس Neon متصل می‌شود (синک از سرویس دیتابیس)
+      - key: JWT_SECRET
+        generateValue: true  # به‌صورت خودکار یک مقدار تصادفی ساخته می‌شود
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+    autoDeploy: true

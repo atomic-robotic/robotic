@@ -1,0 +1,106 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<%
+  const medalNames = { gold: 'رتبه اول', silver: 'رتبه دوم', bronze: 'رتبه سوم', honorable: 'شایسته تقدیر', custom: 'تقدیر ویژه' };
+%>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span> <span>تالار افتخارات</span>
+      </nav>
+      <h1>🏆 تالار افتخارات</h1>
+      <p>اسامی برگزیدگان و نفرات برتر هر مسابقه پس از پایان داوری در این بخش منتشر می‌شود</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <% if (honors.length) { %>
+        <div class="sub-head">نفرات برتر و افتخارات (<%= honors.length %>)</div>
+        <div class="honor-grid">
+          <% honors.forEach(function(h) { %>
+            <div class="honor-card medal-<%= h.medal %>">
+              <div class="honor-card-head">
+                <span class="medal-emoji"><%= h.medal === 'gold' ? '🥇' : h.medal === 'silver' ? '🥈' : h.medal === 'bronze' ? '🥉' : '🏅' %></span>
+                <span class="badge"><%= medalNames[h.medal] || 'تقدیر' %></span>
+              </div>
+              <h3><%= h.title %></h3>
+              <div class="honor-student">
+                <div class="avatar"><%= h.name.charAt(0) %></div>
+                <div>
+                  <% if (h.code) { %>
+                    <a class="student-link" href="/students/<%= h.code %>"><strong><%= h.name %></strong></a>
+                  <% } else { %>
+                    <strong><%= h.name %></strong>
+                  <% } %>
+                  <small><%= h.school || '—' %><%= h.grade ? ' • ' + h.grade : '' %></small>
+                </div>
+              </div>
+              <% if (h.contestTitle) { %>
+                <p class="honor-contest">
+                  <% if (h.contestSlug) { %>
+                    <a href="/contests/<%= h.contestSlug %>">🎯 <%= h.contestTitle %></a>
+                  <% } else { %>
+                    🎯 <%= h.contestTitle %>
+                  <% } %>
+                </p>
+              <% } %>
+              <% if (h.note) { %><p class="honor-note"><%= h.note %></p><% } %>
+              <% if (h.dateLabel && h.dateLabel !== '—') { %>
+                <time class="honor-date"><%= h.dateLabel %></time>
+              <% } %>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-icon">🏅</div>
+          <h3>هنوز افتخاری ثبت نشده است</h3>
+          <p>پس از پایان مسابقات و اعلام نتایج، نفرات برتر اینجا معرفی می‌شوند.</p>
+          <a class="btn btn-ghost btn-sm" href="/contests">مشاهده مسابقات</a>
+        </div>
+      <% } %>
+
+      <% if (topStudents.length) { %>
+        <div class="sub-head" style="margin-top:3rem">دانش‌آموزان برتر انجمن</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>نام دانش‌آموز</th>
+                <th>شناسه</th>
+                <th>مدرسه</th>
+                <th>پایه</th>
+                <th>تعداد مسابقات</th>
+                <th>تعداد افتخارات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% topStudents.forEach(function(s, i) { %>
+                <tr>
+                  <td><span class="rank-badge <%= i < 3 ? 'rank-' + (i + 1) : '' %>"><%= i + 1 %></span></td>
+                  <td>
+                    <% if (s.code) { %>
+                      <a class="student-link" href="/students/<%= s.code %>"><strong><%= s.name %></strong></a>
+                    <% } else { %><strong><%= s.name %></strong><% } %>
+                  </td>
+                  <td class="mono"><%= s.code %></td>
+                  <td><%= s.school || '—' %></td>
+                  <td><%= s.grade || '—' %></td>
+                  <td><b><%= s.total %></b></td>
+                  <td><b><%= s.honors %></b></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

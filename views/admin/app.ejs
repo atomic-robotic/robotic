@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="/css/main.css?v=<%= assetVersion %>">
+  <link rel="stylesheet" href="/css/admin.css?v=<%= assetVersion %>">
+</head>
+<body class="admin-body" data-boot-manual="1">
+  <%- include('../partials/splash') %>
+
+  <div class="admin-shell">
+    <!-- ─────────── سایدبار ─────────── -->
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="side-brand">
+        <a href="/" class="side-logo" title="بازگشت به سایت">
+          <svg viewBox="0 0 64 64" width="30" height="30" fill="none">
+            <circle cx="32" cy="28" r="13" stroke="url(#sg)" stroke-width="4"/>
+            <circle cx="32" cy="28" r="4.5" fill="var(--c2)"/>
+            <path d="M32 41v8M21 49h22" stroke="var(--c1)" stroke-width="4" stroke-linecap="round"/>
+            <defs><linearGradient id="sg" x1="19" y1="15" x2="45" y2="41">
+              <stop stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c2)"/>
+            </linearGradient></defs>
+          </svg>
+        </a>
+        <div class="side-title">
+          <strong>پنل مدیریت</strong>
+          <small>انجمن رباتیک انرژی اتمی</small>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <span class="side-label">مدیریت</span>
+        <a href="#/dashboard" data-route="dashboard">
+          <span class="side-ico">📊</span><span>داشبورد</span>
+        </a>
+        <a href="#/students" data-route="students">
+          <span class="side-ico">🎓</span><span>دانش‌آموزان</span>
+          <span class="side-count" id="countStudents"></span>
+        </a>
+        <a href="#/contests" data-route="contests">
+          <span class="side-ico">🏁</span><span>مسابقات</span>
+          <span class="side-count" id="countContests"></span>
+        </a>
+        <a href="#/announcements" data-route="announcements">
+          <span class="side-ico">📢</span><span>اطلاعیه‌ها</span>
+        </a>
+
+        <span class="side-label">تحلیل و خروجی</span>
+        <a href="#/reports" data-route="reports">
+          <span class="side-ico">📈</span><span>گزارش‌ها</span>
+        </a>
+        <a href="#/settings" data-route="settings">
+          <span class="side-ico">⚙️</span><span>تنظیمات</span>
+        </a>
+      </nav>
+
+      <div class="side-foot">
+        <a href="/" target="_self" class="side-mini-btn">🌐 مشاهده سایت</a>
+        <button class="side-mini-btn danger" id="logoutBtn">⏻ خروج</button>
+      </div>
+    </aside>
+
+    <!-- ─────────── محتوا ─────────── -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="side-toggle" id="sideToggle" aria-label="منو">☰</button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">داشبورد</h1>
+          <nav class="crumb" id="crumb"></nav>
+        </div>
+        <div class="topbar-actions">
+          <a class="topbar-btn" href="#/students" title="جست‌وجوی دانش‌آموز">🔍</a>
+          <div class="admin-user" id="adminUser">
+            <span class="admin-avatar" id="adminAvatar">م</span>
+            <span class="admin-name" id="adminName">مدیر</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content" id="view" tabindex="-1">
+        <div class="skeleton-page">
+          <div class="skeleton-row w40"></div>
+          <div class="stat-grid">
+            <div class="skeleton-card"></div><div class="skeleton-card"></div>
+            <div class="skeleton-card"></div><div class="skeleton-card"></div>
+          </div>
+          <div class="skeleton-row"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/main.js?v=<%= assetVersion %>" defer></script>
+  <script type="module" src="/js/admin/app.js?v=<%= assetVersion %>"></script>
+</body>
+</html>

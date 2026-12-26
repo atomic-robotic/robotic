@@ -1,0 +1,44 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span> <span>اطلاعیه‌ها</span>
+      </nav>
+      <h1>📢 اطلاعیه‌ها و اخبار انجمن</h1>
+      <p>اعلامیه‌های رسمی، زمان‌بندی‌ها و خبرهای انجمن رباتیک انرژی اتمی بندرعباس</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-narrow">
+      <% if (announcements.length) { %>
+        <div class="news-list news-list-full">
+          <% announcements.forEach(function(a) { %>
+            <a class="news-item" href="/news/<%= a.slug %>">
+              <div class="news-item-head">
+                <span class="news-badges">
+                  <% if (a.pinned) { %><span class="pin">📌 سنجاق‌شده</span><% } %>
+                </span>
+                <time datetime="<%= a.published_at || a.created_at %>"><%= a.dateLabel %> • <%= a.relative %></time>
+              </div>
+              <h2><%= a.title %></h2>
+              <p><%= a.excerpt %></p>
+              <span class="read-more">ادامه مطلب →</span>
+            </a>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-icon">📢</div>
+          <h3>اطلاعیه‌ای منتشر نشده است</h3>
+          <p>به‌زودی خبرها و اعلامیه‌های انجمن در همین بخش قرار می‌گیرد.</p>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

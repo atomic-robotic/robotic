@@ -1,0 +1,125 @@
+﻿<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<%
+  const statusLabels = { registered: 'ثبت‌نام‌شده', present: 'حاضر', absent: 'غایب', disqualified: 'رد صلاحیت' };
+  const medalNames = { gold: 'رتبه اول', silver: 'رتبه دوم', bronze: 'رتبه سوم', honorable: 'شایسته تقدیر', custom: 'تقدیر ویژه' };
+%>
+
+<main>
+  <section class="page-hero student-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span>
+        <a href="/students">دانش‌آموزان</a> <span>/</span>
+        <span><%= student.name %></span>
+      </nav>
+
+      <div class="profile-head">
+        <div class="avatar avatar-xl"><%= student.first_name.charAt(0) %></div>
+        <div class="profile-info">
+          <div class="badge-row">
+            <span class="chip mono"><%= student.student_code %></span>
+            <span class="chip">🏫 <%= student.school || 'مدرسه‌ای ثبت نشده' %></span>
+            <span class="chip">📚 <%= student.grade || '—' %></span>
+          </div>
+          <h1><%= student.name %></h1>
+          <% if (student.public_bio) { %><p class="hero-lead"><%= student.public_bio %></p><% } %>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat"><b><%= student.total %></b><span>مسابقه</span></div>
+          <div class="stat"><b><%= student.honors %></b><span>افتخار</span></div>
+          <div class="stat"><b><%= student.real %></b><span>ثبت‌شده</span></div>
+          <% if (student.manual > 0) { %><div class="stat"><b><%= student.manual %></b><span>آمار دستی</span></div><% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <!-- سوابق مسابقات -->
+      <div>
+        <div class="sub-head">سوابق حضور در مسابقات</div>
+        <% if (participations.length) { %>
+          <div class="timeline">
+            <% participations.forEach(function(p) { %>
+              <div class="timeline-item">
+                <span class="timeline-dot <%= p.status %>"></span>
+                <div class="timeline-body">
+                  <div class="timeline-head">
+                    <% if (p.contestSlug) { %>
+                      <a href="/contests/<%= p.contestSlug %>"><strong><%= p.title %></strong></a>
+                    <% } else { %>
+                      <strong><%= p.title %></strong>
+                    <% } %>
+                    <span class="status-pill <%= p.status %>"><%= statusLabels[p.status] || p.status %></span>
+                  </div>
+                  <div class="timeline-meta">
+                    <time><%= p.dateLabel %></time>
+                    <% if (p.rank) { %>• رتبه <%= p.rank %><% } %>
+                    <% if (p.score !== null && p.score !== undefined) { %>• امتیاز <%= p.score %><% } %>
+                  </div>
+                  <% if (p.note) { %><p class="timeline-note"><%= p.note %></p><% } %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-state"><div class="empty-icon">📝</div><p>سوابق مسابقه‌ای ثبت نشده است.</p></div>
+        <% } %>
+
+        <% if (manualStats.length) { %>
+          <div class="sub-head" style="margin-top:2rem">آمار ثبت‌شده توسط مدیر</div>
+          <div class="manual-stats">
+            <% manualStats.forEach(function(m) { %>
+              <div class="manual-stat">
+                <b><%= m.count %></b>
+                <div>
+                  <strong><%= m.label %></strong>
+                  <% if (m.note) { %><small><%= m.note %></small><% } %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+          <p class="muted small-note">
+            تعداد کل مسابقات = <%= student.real %> سوابق ثبت‌شده<% if (student.manual > 0) { %> + <%= student.manual %> آمار دستی<% } %> = <b><%= student.total %></b>
+          </p>
+        <% } %>
+      </div>
+
+      <!-- افتخارات -->
+      <div>
+        <div class="sub-head">افتخارات و رتبه‌ها</div>
+        <% if (honors.length) { %>
+          <div class="honor-list">
+            <% honors.forEach(function(h) { %>
+              <div class="honor-row medal-<%= h.medal %>">
+                <span class="medal-emoji"><%= h.medal === 'gold' ? '🥇' : h.medal === 'silver' ? '🥈' : h.medal === 'bronze' ? '🥉' : '🏅' %></span>
+                <div>
+                  <strong><%= h.title %></strong>
+                  <small>
+                    <%= medalNames[h.medal] || 'تقدیر' %>
+                    <% if (h.contest_title) { %> • <%= h.contest_title %><% } %>
+                    <% if (h.dateLabel && h.dateLabel !== '—') { %> • <%= h.dateLabel %><% } %>
+                  </small>
+                  <% if (h.note) { %><p class="honor-note"><%= h.note %></p><% } %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-state"><div class="empty-icon">🏅</div><p>افتخاری ثبت نشده است.</p></div>
+        <% } %>
+
+        <div class="notice notice-info" style="margin-top:1.5rem">
+          <span>🔒</span>
+          <p>این صفحه تنها شامل اطلاعاتی است که مدیر انجمن انتشار آن را مجاز کرده است.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

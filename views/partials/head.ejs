@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<%
+  const _desc = (typeof description !== 'undefined' && description)
+    ? description
+    : (settings.site_tagline || '');
+  const _descEsc = String(_desc).replace(/"/g, '&quot;');
+%>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= title %><% if (title !== settings.site_name) { %> | <%= settings.site_name %><% } %></title>
+  <meta name="description" content="<%= _descEsc %>">
+  <meta name="theme-color" content="#070b14">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="<%= settings.site_url || '' %>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= _descEsc %>">
+  <meta property="og:site_name" content="<%= settings.site_name %>">
+  <meta property="og:locale" content="fa_IR">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- فونت وزیرمتن -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="/css/main.css?v=<%= assetVersion %>">
+
+  <script type="application/ld+json">
+  <%
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: settings.site_name,
+      description: settings.site_tagline,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "بندرعباس",
+        addressRegion: "هرمزگان",
+        streetAddress: settings.contact_address
+      }
+    };
+  %><%- JSON.stringify(ld) %></script>
+</head>
+<body class="is-booting">
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>

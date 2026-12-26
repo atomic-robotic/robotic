@@ -1,0 +1,309 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <!-- ───── Hero ───── -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="eyebrow">✦ پرتال رسمی مسابقات دانش‌آموزی</span>
+        <h1>آینده را با <span class="grad-text">رباتیک</span> و <span class="grad-text">هوش مصنوعی</span> بسازیم</h1>
+        <p class="hero-lead">
+          در چالش‌های علمی <strong><%= settings.site_name %></strong> شرکت کنید،
+          سوابق حضور خود را دنبال کنید و نتایج داوری را با شناسه اختصاصی مشاهده نمایید.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/contests?status=active">مشاهده مسابقات فعال</a>
+          <a class="btn btn-ghost btn-lg" href="/honors">🏆 تالار افتخارات</a>
+        </div>
+
+        <div class="hero-stats" aria-label="آمار زنده سامانه">
+          <div class="stat">
+            <b data-countup="<%= stats.activeContests %>">0</b>
+            <span>مسابقه فعال</span>
+          </div>
+          <div class="stat">
+            <b data-countup="<%= stats.contests %>">0</b>
+            <span>کل مسابقات</span>
+          </div>
+          <div class="stat">
+            <b data-countup="<%= stats.participants %>">0</b>
+            <span>شرکت‌کننده</span>
+          </div>
+          <div class="stat">
+            <b data-countup="<%= stats.students %>">0</b>
+            <span>دانش‌آموز عضو</span>
+          </div>
+          <div class="stat">
+            <b data-countup="<%= stats.honors %>">0</b>
+            <span>افتخار ثبت‌شده</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+        <div class="hero-core">
+          <svg viewBox="0 0 64 64" width="88" height="88" fill="none">
+            <circle cx="32" cy="28" r="13" stroke="url(#hg)" stroke-width="4"/>
+            <circle cx="32" cy="28" r="4.5" fill="var(--c2)"/>
+            <path d="M32 41v8M21 49h22" stroke="var(--c1)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M19 20l-6-4M45 20l6-4" stroke="var(--c1)" stroke-width="3.5" stroke-linecap="round"/>
+            <defs><linearGradient id="hg" x1="19" y1="15" x2="45" y2="41">
+              <stop stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c2)"/>
+            </linearGradient></defs>
+          </svg>
+        </div>
+        <div class="float-chip chip-1">⚙️ مکانیک و سنسور</div>
+        <div class="float-chip chip-2">🧠 هوش مصنوعی</div>
+        <div class="float-chip chip-3">🤖 مسیریاب و امدادگر</div>
+        <div class="float-chip chip-4">📈 رتبه و امتیاز</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── قابلیت‌ها ───── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>رقابت و نوآوری</h2>
+        <p>آنچه سامانه انجمن در اختیار دانش‌آموزان و خانواده‌ها قرار می‌دهد</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon i-cyan">🛠️</div>
+          <h3>طراحی و ساخت ربات</h3>
+          <p>مکانیک، سنسورها و ربات‌های مسیریاب و امدادگر با محوریت حل مسئله واقعی</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon i-violet">🧠</div>
+          <h3>هوش مصنوعی و پایتون</h3>
+          <p>الگوریتم‌های هوشمند، بینایی ماشین و پردازش تصویر در سطح دانش‌آموزی</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon i-amber">⚖️</div>
+          <h3>داوری شفاف</h3>
+          <p>ثبت رتبه، امتیاز و وضعیت حضور هر شرکت‌کننده با سوابق قابل پیگیری</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon i-green">🏆</div>
+          <h3>معرفی برگزیدگان</h3>
+          <p>ثبت افتخارات دانش‌آموزان برتر بندرعباس در تالار افتخارات انجمن</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── مسابقات فعال ───── -->
+  <section class="section section-alt" id="competitions">
+    <div class="container">
+      <div class="section-head row">
+        <div>
+          <h2>مسابقات انجمن رباتیک</h2>
+          <p>چالش‌های در حال برگزاری و رویدادهای پایان‌یافته</p>
+        </div>
+        <a class="btn btn-ghost" href="/contests">مشاهده همه مسابقات</a>
+      </div>
+
+      <% if (activeContests.length) { %>
+        <div class="sub-head"><span class="dot dot-live"></span> مسابقات فعال (<%= activeContests.length %>)</div>
+        <div class="contest-grid">
+          <% activeContests.forEach(function(c) { %>
+            <%- include('partials/contest-card', { c: c }) %>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-icon">📡</div>
+          <p>در حال حاضر مسابقه فعالی ثبت نشده است.</p>
+          <a class="btn btn-ghost btn-sm" href="/contests">مشاهده مسابقات پایان‌یافته</a>
+        </div>
+      <% } %>
+
+      <% if (endedContests.length) { %>
+        <div class="sub-head" style="margin-top:2.2rem"><span class="dot"></span> مسابقات پایان‌یافته (<%= endedContests.length %>)</div>
+        <div class="contest-grid">
+          <% endedContests.slice(0,4).forEach(function(c) { %>
+            <%- include('partials/contest-card', { c: c }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- ───── افتخارات ───── -->
+  <section class="section" id="winners">
+    <div class="container">
+      <div class="section-head row">
+        <div>
+          <h2>تالار افتخارات</h2>
+          <p>نفرات برتر و برگزیدگان مسابقات انجمن</p>
+        </div>
+        <a class="btn btn-ghost" href="/honors">مشاهده همه</a>
+      </div>
+
+      <% if (recentHonors.length) { %>
+        <div class="honor-strip">
+          <% recentHonors.forEach(function(h) { %>
+            <div class="honor-chip medal-<%= h.medal %>">
+              <span class="medal-emoji"><%= h.medal === 'gold' ? '🥇' : h.medal === 'silver' ? '🥈' : h.medal === 'bronze' ? '🥉' : '🏅' %></span>
+              <div>
+                <strong><%= h.name %></strong>
+                <small><%= h.title %></small>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (topStudents.length) { %>
+        <div class="podium-grid">
+          <% topStudents.slice(0,3).forEach(function(s, i) { %>
+            <div class="podium podium-<%= i + 1 %>">
+              <div class="podium-rank"><%= ['🥇','🥈','🥉'][i] %></div>
+              <div class="podium-avatar"><%= s.name.charAt(0) %></div>
+              <h4><%= s.name %></h4>
+              <p class="podium-school"><%= s.school || '—' %></p>
+              <div class="podium-stats">
+                <span><b><%= s.total %></b> مسابقه</span>
+                <span><b><%= s.honors %></b> افتخار</span>
+              </div>
+              <% if (s.code) { %><a class="btn btn-ghost btn-sm" href="/students/<%= s.code %>">پروفایل</a><% } %>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-icon">🏅</div>
+          <p>افتخارات دانش‌آموزان پس از پایان داوری مسابقات در این بخش منتشر می‌شود.</p>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- ───── مهندسان ماه ───── -->
+  <% if (engTech || engActive) { %>
+  <section class="section" id="engineers">
+    <div class="container">
+      <div class="section-head row">
+        <div>
+          <h2>مهندسان ماه</h2>
+          <p>معرفی دانش‌آموزان برگزیدهٔ این ماه توسط مدیر انجمن</p>
+        </div>
+      </div>
+
+      <div class="engineer-grid">
+        <% if (engTech) { %>
+          <article class="engineer-card">
+            <span class="engineer-tag">🔧 فنی‌ترین مهندس ماه</span>
+            <div class="engineer-head">
+              <div class="engineer-photo">
+                <% if (engTech.photo) { %><img src="<%= engTech.photo %>" alt="<%= engTech.name %>">
+                <% } else { %><span><%= engTech.name.charAt(0) %></span><% } %>
+              </div>
+              <div>
+                <h3><%= engTech.name %></h3>
+                <p class="muted">🏫 <%= engTech.school || '—' %> · 📚 <%= engTech.grade || '—' %></p>
+              </div>
+            </div>
+            <% if (engTech.note) { %><p class="engineer-note"><%= engTech.note %></p><% } %>
+            <% if (engTech.code) { %><a class="btn btn-ghost btn-sm" href="/students/<%= engTech.code %>">پروفایل</a><% } %>
+          </article>
+        <% } %>
+
+        <% if (engActive) { %>
+          <article class="engineer-card">
+            <span class="engineer-tag">⚡ فعال‌ترین مهندس ماه</span>
+            <div class="engineer-head">
+              <div class="engineer-photo">
+                <% if (engActive.photo) { %><img src="<%= engActive.photo %>" alt="<%= engActive.name %>">
+                <% } else { %><span><%= engActive.name.charAt(0) %></span><% } %>
+              </div>
+              <div>
+                <h3><%= engActive.name %></h3>
+                <p class="muted">🏫 <%= engActive.school || '—' %> · 📚 <%= engActive.grade || '—' %></p>
+              </div>
+            </div>
+            <% if (engActive.note) { %><p class="engineer-note"><%= engActive.note %></p><% } %>
+            <% if (engActive.code) { %><a class="btn btn-ghost btn-sm" href="/students/<%= engActive.code %>">پروفایل</a><% } %>
+          </article>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- ───── اطلاعیه‌ها + راهنما ───── -->
+  <section class="section section-alt">
+    <div class="container two-col">
+      <div>
+        <div class="section-head row">
+          <div>
+            <h2>آخرین اطلاعیه‌ها</h2>
+            <p>خبرها و اعلامیه‌های رسمی انجمن</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/news">همه اطلاعیه‌ها</a>
+        </div>
+        <% if (announcements.length) { %>
+          <div class="news-list">
+            <% announcements.forEach(function(a) { %>
+              <a class="news-item" href="/news/<%= a.slug %>">
+                <div class="news-item-head">
+                  <% if (a.pinned) { %><span class="pin">📌 سنجاق‌شده</span><% } %>
+                  <time datetime="<%= a.published_at || a.created_at %>"><%= a.dateLabel %></time>
+                </div>
+                <h3><%= a.title %></h3>
+                <p><%= a.body.length > 140 ? a.body.slice(0,140).trim() + '…' : a.body %></p>
+                <span class="read-more">ادامه مطلب →</span>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-state"><div class="empty-icon">📢</div><p>هنوز اطلاعیه‌ای منتشر نشده است.</p></div>
+        <% } %>
+      </div>
+
+      <div class="guide-card">
+        <h3>راهنمای شرکت در مسابقات</h3>
+        <ol class="guide-steps">
+          <li>
+            <span class="step-num">۱</span>
+            <div>
+              <b>انتخاب مسابقه</b>
+              <p>از بخش <a href="/contests?status=active">مسابقات فعال</a> چالش مورد نظر خود را انتخاب کنید.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">۲</span>
+            <div>
+              <b>مطالعه قوانین</b>
+              <p>توضیحات، زمان‌بندی و شرایط شرکت را در صفحه اختصاصی مسابقه با دقت بخوانید.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">۳</span>
+            <div>
+              <b>ثبت‌نام و حضور</b>
+              <p>ثبت‌نام شرکت‌کنندگان توسط دفتر انجمن انجام می‌شود؛ با نام مدرسه خود پیگیری کنید.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">۴</span>
+            <div>
+              <b>مشاهده نتایج</b>
+              <p>رتبه‌ها و امتیازها پس از پایان داوری در صفحه مسابقه و تالار افتخارات منتشر می‌شود.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="guide-cta">
+          <a class="btn btn-primary" href="/contests">شروع کنید</a>
+          <a class="btn btn-ghost" href="/students">پیگیری سوابق</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

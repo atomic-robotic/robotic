@@ -1,0 +1,152 @@
+﻿<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<%
+  const statusMap = {
+    active: { label: 'مسابقه فعال', cls: 'is-active' },
+    ended: { label: 'پایان‌یافته', cls: 'is-ended' },
+    cancelled: { label: 'لغوشده', cls: 'is-cancelled' },
+    draft: { label: 'پیش‌نویس', cls: 'is-draft' },
+  };
+  const st = statusMap[contest.status] || statusMap.draft;
+  const sections = [];
+  if (contest.description) sections.push({ id: 'about', title: 'توضیحات مسابقه', body: contest.description });
+  if (contest.rules) sections.push({ id: 'rules', title: 'قوانین و شرایط شرکت', body: contest.rules });
+  if (contest.schedule) sections.push({ id: 'schedule', title: 'زمان‌بندی', body: contest.schedule });
+%>
+
+<main>
+  <section class="page-hero contest-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span>
+        <a href="/contests">مسابقات</a> <span>/</span>
+        <span><%= contest.title %></span>
+      </nav>
+
+      <div class="contest-hero-main">
+        <div>
+          <div class="badge-row">
+            <span class="badge badge-status <%= st.cls %>"><%= st.label %></span>
+            <span class="chip"><%= contest.category %></span>
+            <span class="chip">سطح: <%= contest.difficulty %></span>
+          </div>
+          <h1><%= contest.title %></h1>
+          <% if (contest.summary) { %><p class="hero-lead"><%= contest.summary %></p><% } %>
+        </div>
+
+        <aside class="contest-facts">
+          <div class="fact">
+            <span>زمان شروع</span>
+            <b><time datetime="<%= contest.starts_at %>"><%= contest.startsLabel %></time></b>
+          </div>
+          <div class="fact">
+            <span>مهلت پایان</span>
+            <b><time datetime="<%= contest.ends_at %>"><%= contest.endsLabel %></time></b>
+          </div>
+          <div class="fact">
+            <span>تعداد شرکت‌کنندگان</span>
+            <b><%= contest.participantCount %> نفر</b>
+          </div>
+          <% if (contest.location) { %>
+            <div class="fact"><span>مکان برگزاری</span><b><%= contest.location %></b></div>
+          <% } %>
+        </aside>
+      </div>
+
+      <% if (sections.length) { %>
+      <nav class="anchor-nav" aria-label="بخش‌های صفحه">
+        <% sections.forEach(function(s) { %><a href="#<%= s.id %>"><%= s.title %></a><% }) %>
+        <% if (showResults) { %><a href="#results">نتایج مسابقه</a><% } %>
+      </nav>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-narrow">
+      <% sections.forEach(function(s) { %>
+        <article class="prose-card" id="<%= s.id %>">
+          <h2><%= s.title %></h2>
+          <div class="prose"><%- s.body.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g, '<br>') %></div>
+        </article>
+      <% }) %>
+
+      <% if (!sections.length) { %>
+        <div class="empty-state"><div class="empty-icon">📋</div><p>توضیحاتی برای این مسابقه ثبت نشده است.</p></div>
+      <% } %>
+
+      <!-- شرکت در مسابقه -->
+      <% if (contest.status === 'active') { %>
+        <article class="prose-card" id="join">
+          <h2>شرکت در مسابقه</h2>
+          <div id="joinBox" data-slug="<%= contest.slug %>">
+            <p class="muted">برای شرکت در این مسابقه ابتدا باید در انجمن ثبت‌نام کرده باشید. اطلاعات ثبت‌نام شما خودکار برای مدیر ارسال می‌شود.</p>
+            <div class="register-actions" style="justify-content:flex-start">
+              <button class="btn btn-primary" type="button" id="joinBtn">شرکت در مسابقه</button>
+            </div>
+            <div id="joinMessage" hidden></div>
+          </div>
+        </article>
+      <% } %>
+
+      <!-- نتایج -->
+      <% if (showResults) { %>
+        <article class="prose-card" id="results">
+          <h2>نتایج و رتبه‌ها</h2>
+          <% if (participants.length) { %>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>رتبه</th>
+                    <th>شرکت‌کننده</th>
+                    <th>مدرسه</th>
+                    <th>پایه</th>
+                    <th>امتیاز</th>
+                    <th>وضعیت حضور</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% participants.forEach(function(p) { %>
+                    <tr>
+                      <td>
+                        <% if (p.rank === 1) { %><span class="rank-badge rank-1">🥇</span>
+                        <% } else if (p.rank === 2) { %><span class="rank-badge rank-2">🥈</span>
+                        <% } else if (p.rank === 3) { %><span class="rank-badge rank-3">🥉</span>
+                        <% } else if (p.rank) { %><span class="rank-badge"><%= p.rank %></span>
+                        <% } else { %>—<% } %>
+                      </td>
+                      <td>
+                        <strong><%= p.name %></strong>
+                        <small class="mono"><%= p.code %></small>
+                      </td>
+                      <td><%= p.school || '—' %></td>
+                      <td><%= p.grade || '—' %></td>
+                      <td><%= p.score !== null && p.score !== undefined ? p.score : '—' %></td>
+                      <td><span class="status-pill <%= p.status %>"><%= p.statusLabel %></span></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <p class="muted">هنوز نتیجه‌ای برای این مسابقه ثبت نشده است.</p>
+          <% } %>
+        </article>
+      <% } else { %>
+        <div class="notice notice-info">
+          <span>ℹ️</span>
+          <p>نتایج و رتبه‌های این مسابقه پس از پایان داوری و اعلام رسمی انجمن، در همین صفحه و در <a href="/honors">تالار افتخارات</a> منتشر خواهد شد.</p>
+        </div>
+      <% } %>
+
+      <div class="contest-footer-actions">
+        <a class="btn btn-ghost" href="/contests">بازگشت به فهرست مسابقات</a>
+        <a class="btn btn-ghost" href="/students">مشاهده سوابق شرکت‌کنندگان</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

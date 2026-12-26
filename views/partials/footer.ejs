@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">🤖</span>
+        <strong><%= settings.site_name %></strong>
+      </div>
+      <p><%= settings.site_tagline %></p>
+      <div class="footer-stats">
+        <div class="mini-stat"><b><%= stats.activeContests %></b><span>مسابقه فعال</span></div>
+        <div class="mini-stat"><b><%= stats.contests %></b><span>کل مسابقات</span></div>
+        <div class="mini-stat"><b><%= stats.participants %></b><span>شرکت‌کننده</span></div>
+        <div class="mini-stat"><b><%= stats.honors %></b><span>افتخار ثبت‌شده</span></div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>دسترسی سریع</h4>
+      <a href="/contests">مسابقات انجمن</a>
+      <a href="/contests?status=active">مسابقات فعال</a>
+      <a href="/honors">تالار افتخارات</a>
+      <a href="/students">فهرست دانش‌آموزان</a>
+      <a href="/register">ثبت‌نام دانش‌آموز</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>ارتباط با انجمن</h4>
+      <p class="footer-line">📍 <%= settings.contact_address %></p>
+      <p class="footer-line">🕐 <%= settings.contact_hours %></p>
+      <% if (settings.contact_phone) { %><p class="footer-line">📞 <%= settings.contact_phone %></p><% } %>
+      <% if (settings.contact_email) { %><p class="footer-line">✉️ <%= settings.contact_email %></p><% } %>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© <%= new Date().getFullYear() %> <%= settings.site_name %></span>
+      <a href="/admin">پنل مدیریت</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js?v=<%= assetVersion %>" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span> <span>درباره انجمن</span>
+      </nav>
+      <h1>درباره انجمن رباتیک انرژی اتمی بندرعباس</h1>
+      <p>معرفی اهداف، حوزه‌های فعالیت و روش کار انجمن</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-narrow">
+      <article class="prose-card">
+        <div class="prose"><%= aboutText %></div>
+      </article>
+
+      <div class="feature-grid" style="margin-top:2rem">
+        <div class="feature-card">
+          <div class="feature-icon i-cyan">🎯</div>
+          <h3>هدف انجمن</h3>
+          <p>پرورش مهارت‌های مهندسی، کار تیمی و حل مسئله در دانش‌آموزان از طریق رقابت‌های سالم علمی</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon i-violet">🧩</div>
+          <h3>حوزه فعالیت</h3>
+          <p>رباتیک، اتوماسیون، هوش مصنوعی، برنامه‌نویسی و پروژه‌های کاربردی دانش‌آموزی</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon i-amber">📋</div>
+          <h3>شیوه برگزاری</h3>
+          <p>برگزاری لیگ‌ها و چالش‌های فصلی با قوانین شفاف، داوری عادلانه و ثبت رسمی نتایج</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon i-green">🤝</div>
+          <h3>همکاری</h3>
+          <p>تعامل با مدارس، معلمان و خانواده‌ها برای معرفی استعدادهای برتر بندرعباس</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

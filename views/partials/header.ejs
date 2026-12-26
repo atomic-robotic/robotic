@@ -1,0 +1,45 @@
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= settings.site_name %>">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+          <circle cx="32" cy="28" r="13" stroke="url(#g1)" stroke-width="4"/>
+          <circle cx="32" cy="28" r="4.5" fill="var(--c2)"/>
+          <path d="M32 41v8M21 49h22" stroke="var(--c1)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M19 20l-6-4M45 20l6-4" stroke="var(--c1)" stroke-width="3.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="g1" x1="19" y1="15" x2="45" y2="41">
+              <stop stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c2)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>انجمن رباتیک</strong>
+        <small>انرژی اتمی بندرعباس</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
+      <a href="/" class="<%= active === 'home' ? 'is-active' : '' %>">خانه</a>
+      <a href="/contests" class="<%= active === 'contests' ? 'is-active' : '' %>">مسابقات</a>
+      <a href="/honors" class="<%= active === 'honors' ? 'is-active' : '' %>">تالار افتخارات</a>
+      <a href="/students" class="<%= active === 'students' ? 'is-active' : '' %>">دانش‌آموزان</a>
+      <a href="/register" class="<%= active === 'register' ? 'is-active' : '' %>">ثبت‌نام</a>
+      <a href="/news" class="<%= active === 'news' ? 'is-active' : '' %>">اطلاعیه‌ها</a>
+      <a href="/about" class="<%= active === 'about' ? 'is-active' : '' %>">درباره انجمن</a>
+      <a href="/admin" class="nav-admin-link <%= active === 'admin' ? 'is-active' : '' %>">ورود مدیر</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm admin-link" href="/register">ثبت‌نام دانش‌آموز</a>
+      <a class="btn btn-ghost btn-sm admin-link" href="/admin" title="پنل مدیریت">ورود مدیر</a>
+      <button class="nav-toggle" id="navToggle" aria-label="منو" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- انیمیشن «خط مونتاژ ربات»: زیر هدر و جایگزین محتوای صفحه تا آماده شدن -->
+<%- include('splash') %>

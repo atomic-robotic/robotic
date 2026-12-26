@@ -1,0 +1,33 @@
+﻿<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container content-narrow">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span>
+        <a href="/news">اطلاعیه‌ها</a> <span>/</span>
+        <span><%= item.title %></span>
+      </nav>
+      <div class="badge-row">
+        <% if (item.pinned) { %><span class="pin">📌 سنجاق‌شده</span><% } %>
+        <time datetime="<%= item.published_at || item.created_at %>"><%= item.dateLabel %> • <%= item.relative %></time>
+      </div>
+      <h1><%= item.title %></h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-narrow">
+      <article class="prose-card">
+        <div class="prose"><%- item.bodyHtml %></div>
+      </article>
+      <div class="contest-footer-actions">
+        <a class="btn btn-ghost" href="/news">بازگشت به اطلاعیه‌ها</a>
+        <a class="btn btn-ghost" href="/contests">مشاهده مسابقات</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

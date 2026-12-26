@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span> <span>دانش‌آموزان</span>
+      </nav>
+      <h1>🎓 دانش‌آموزان و شرکت‌کنندگان</h1>
+      <p>فهرست دانش‌آموزانی که مدیر انجمن نمایش عمومی پروفایل آن‌ها را فعال کرده است</p>
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" href="/register">ثبت‌نام در انجمن</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <% if (students.length) { %>
+        <div class="sub-head">نتایج (<%= students.length %> نفر)</div>
+        <div class="student-grid">
+          <% students.forEach(function(s) { %>
+            <a class="student-card" href="/students/<%= s.code %>">
+              <div class="student-card-head">
+                <div class="avatar avatar-lg"><%= s.name.charAt(0) %></div>
+                <div>
+                  <h3><%= s.name %></h3>
+                  <span class="mono muted"><%= s.code %></span>
+                </div>
+              </div>
+              <div class="student-card-meta">
+                <span>🏫 <%= s.school || '—' %></span>
+                <span>📚 <%= s.grade || '—' %></span>
+              </div>
+              <div class="student-card-stats">
+                <span><b><%= s.total %></b> مسابقه</span>
+                <span><b><%= s.honors %></b> افتخار</span>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <h3>دانش‌آموزی پیدا نشد</h3>
+          <p><%= q ? 'هیچ نتیجه‌ای با جست‌وجوی «' + q + '» یافت نشد.' : 'هنوز پروفایل عمومی برای دانش‌آموزان منتشر نشده است.' %></p>
+          <a class="btn btn-ghost btn-sm" href="/students">پاک کردن جست‌وجو</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

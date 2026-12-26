@@ -1,0 +1,51 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر">
+        <a href="/">خانه</a> <span>/</span> <span>مسابقات</span>
+      </nav>
+      <h1>مسابقات انجمن رباتیک</h1>
+      <p>چالش‌های دانش‌آموزی در حوزه رباتیک، هوش مصنوعی و مهندسی</p>
+
+      <form class="filter-bar" method="get" action="/contests">
+        <div class="segmented" role="tablist">
+          <a href="/contests" class="<%= filterStatus === '' ? 'is-active' : '' %>">همه</a>
+          <a href="/contests?status=active" class="<%= filterStatus === 'active' ? 'is-active' : '' %>">فعال</a>
+          <a href="/contests?status=ended" class="<%= filterStatus === 'ended' ? 'is-active' : '' %>">پایان‌یافته</a>
+          <a href="/contests?status=cancelled" class="<%= filterStatus === 'cancelled' ? 'is-active' : '' %>">لغوشده</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <% if (activeList.length) { %>
+        <div class="sub-head"><span class="dot dot-live"></span> مسابقات فعال (<%= activeList.length %>)</div>
+        <div class="contest-grid">
+          <% activeList.forEach(function(c) { %><%- include('partials/contest-card', { c: c }) %><% }) %>
+        </div>
+      <% } %>
+
+      <% if (endedList.length) { %>
+        <div class="sub-head" style="margin-top:2.4rem"><span class="dot"></span> سایر مسابقات (<%= endedList.length %>)</div>
+        <div class="contest-grid">
+          <% endedList.forEach(function(c) { %><%- include('partials/contest-card', { c: c }) %><% }) %>
+        </div>
+      <% } %>
+
+      <% if (!activeList.length && !endedList.length) { %>
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <p>هیچ مسابقه‌ای با این جست‌وجو یا فیلتر پیدا نشد.</p>
+          <a class="btn btn-ghost btn-sm" href="/contests">نمایش همه مسابقات</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

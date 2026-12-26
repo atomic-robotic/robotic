@@ -1,0 +1,35 @@
+<%
+// کارت مسابقه — در صفحه اصلی و فهرست مسابقات استفاده می‌شود
+const statusMap = {
+  active: { label: 'فعال', cls: 'is-active' },
+  ended: { label: 'پایان‌یافته', cls: 'is-ended' },
+  cancelled: { label: 'لغوشده', cls: 'is-cancelled' },
+  draft: { label: 'پیش‌نویس', cls: 'is-draft' },
+};
+const st = statusMap[c.status] || statusMap.draft;
+const detailHref = '/contests/' + encodeURIComponent(c.slug);
+%>
+<article class="contest-card <%= st.cls %>">
+  <div class="contest-card-top">
+    <span class="badge badge-status <%= st.cls %>"><%= st.label %></span>
+    <span class="chip"><%= c.category %></span>
+  </div>
+  <h3 class="contest-title"><a href="<%= detailHref %>"><%= c.title %></a></h3>
+  <% if (c.summary) { %><p class="contest-summary"><%= c.summary %></p><% } %>
+  <div class="contest-meta">
+    <% if (c.starts_at) { %>
+      <span class="meta-item" title="زمان شروع">🗓️ <time datetime="<%= c.starts_at %>"><%= c.startsDate %></time></span>
+    <% } %>
+    <% if (c.ends_at) { %>
+      <span class="meta-item" title="مهلت پایان">⏳ <time datetime="<%= c.ends_at %>"><%= c.endsDate %></time></span>
+    <% } %>
+    <span class="meta-item">👥 <%= c.participantCount %> شرکت‌کننده</span>
+    <% if (c.location) { %><span class="meta-item">📍 <%= c.location %></span><% } %>
+  </div>
+  <div class="contest-card-actions">
+    <a class="btn btn-primary btn-sm" href="<%= detailHref %>">جزئیات و قوانین</a>
+    <% if (c.status === 'ended') { %>
+      <a class="btn btn-ghost btn-sm" href="<%= detailHref %>#results">مشاهده نتایج</a>
+    <% } %>
+  </div>
+</article>
