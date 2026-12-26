@@ -1,7 +1,7 @@
-// src/db/index.js — لایه دسترسی به دیتابیس با دو راننده
-//   • با تنظیم DATABASE_URL  → PostgreSQL (Neon در محیط Render)
-//   • بدون آن                → SQLite محلی (توسعه و تست)
-// رابط یکسان: db.get / db.all / db.run / db.exec + transaction
+// src/db/index.js â€” ظ„ط§غŒظ‡ ط¯ط³طھط±ط³غŒ ط¨ظ‡ ط¯غŒطھط§ط¨غŒط³ ط¨ط§ ط¯ظˆ ط±ط§ظ†ظ†ط¯ظ‡
+//   â€¢ ط¨ط§ طھظ†ط¸غŒظ… DATABASE_URL  â†’ PostgreSQL (Neon ط¯ط± ظ…ط­غŒط· Render)
+//   â€¢ ط¨ط¯ظˆظ† ط¢ظ†                â†’ SQLite ظ…ط­ظ„غŒ (طھظˆط³ط¹ظ‡ ظˆ طھط³طھ)
+// ط±ط§ط¨ط· غŒع©ط³ط§ظ†: db.get / db.all / db.run / db.exec + transaction
 require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
@@ -12,7 +12,7 @@ const driver = config.databaseUrl ? "postgres" : "sqlite";
 let sqliteDb = null;
 let pool = null;
 
-/** تبدیل پارامترها به فرمت سازگار با هر راننده */
+/** طھط¨ط¯غŒظ„ ظ¾ط§ط±ط§ظ…طھط±ظ‡ط§ ط¨ظ‡ ظپط±ظ…طھ ط³ط§ط²ع¯ط§ط± ط¨ط§ ظ‡ط± ط±ط§ظ†ظ†ط¯ظ‡ */
 function normalizeParams(params, forSqlite) {
   return params.map((p) => {
     if (p === undefined) return null;
@@ -64,10 +64,15 @@ function createHelpers(executor = null) {
         return { lastInsertRowid: Number(r.lastInsertRowid), changes: r.changes };
       }
       let text = toPg(sql);
-      if (/^\s*INSERT/i.test(text) && !/RETURNING/i.test(text)) text += " RETURNING id";
+      const isInsert = /^\s*INSERT/i.test(text);
+      const hasReturning = /RETURNING/i.test(text);
+      // جدول settings کلید اصلی‌اش key است (id ندارد)
+      const isSettingsInsert = /^\s*INSERT\s+INTO\s+settings\b/i.test(text);
+      if (isInsert && !hasReturning && !isSettingsInsert) text += " RETURNING id";
       const res = await getExecutor().query(text, normalizeParams(params, false));
+      const row = res.rows[0] || null;
       return {
-        lastInsertRowid: res.rows[0] ? Number(res.rows[0].id) : null,
+        lastInsertRowid: row && row.id !== undefined ? Number(row.id) : null,
         changes: res.rowCount,
       };
     },
@@ -103,13 +108,13 @@ async function initDb() {
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 15000,
   });
-  // خطای اتصال را شفاف گزارش می‌دهیم
+  // ط®ط·ط§غŒ ط§طھطµط§ظ„ ط±ط§ ط´ظپط§ظپ ع¯ط²ط§ط±ط´ ظ…غŒâ€Œط¯ظ‡غŒظ…
   pool.on("error", (err) => console.error("[db] pool error:", err.message));
   await pool.query(POSTGRES);
   await seedSettings();
 }
 
-/** درج تنظیمات پیش‌فرض فقط برای کلیدهایی که هنوز وجود ندارند */
+/** ط¯ط±ط¬ طھظ†ط¸غŒظ…ط§طھ ظ¾غŒط´â€Œظپط±ط¶ ظپظ‚ط· ط¨ط±ط§غŒ ع©ظ„غŒط¯ظ‡ط§غŒغŒ ع©ظ‡ ظ‡ظ†ظˆط² ظˆط¬ظˆط¯ ظ†ط¯ط§ط±ظ†ط¯ */
 async function seedSettings() {
   for (const [key, value] of DEFAULT_SETTINGS) {
     const existing = await db.get("SELECT value FROM settings WHERE key = ?", [key]);
