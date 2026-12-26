@@ -100,29 +100,32 @@ async function bootstrapAdmin() {
   if (Number(row?.c || 0) > 0) return;
 
   const { username, password, fullName } = config.bootstrapAdmin;
-  if (!username || !password) {
-    if (config.nodeEnv === "production") {
-      throw new Error(
-        "هیچ مدیری در دیتابیس نیست و ADMIN_USERNAME / ADMIN_PASSWORD هم تنظیم نشده است. " +
-          "این دو متغیر محیطی را در Render تعریف کنید."
-      );
-    }
-    console.warn(
-      "\n[bootstrap] هیچ مدیری یافت نشد. برای ساخت مدیر پیش‌فرض این متغیرها را تنظیم کنید:\n" +
-        "  ADMIN_USERNAME=admin\n  ADMIN_PASSWORD=<رمز-قوی>\n"
+  if (username && password) {
+    await db.run(
+      "INSERT INTO admins (username, password_hash, full_name, created_at) VALUES (?, ?, ?, ?)",
+      [username, await hashPassword(password), fullName, nowISO()]
     );
+    console.log([bootstrap] مدیر «» ساخته شد.);
     return;
   }
 
-  await db.run(
-    "INSERT INTO admins (username, password_hash, full_name, created_at) VALUES (?, ?, ?, ?)",
-    [username, await hashPassword(password), fullName, nowISO()]
-  );
-  console.log(`[bootstrap] مدیر «${username}» ساخته شد.`);
+  // حالت جدید: ورود فقط با کد (ADMIN_CODE). یک رکورد مدیر پیش‌فرض می‌سازیم.
+  if (config.adminCode) {
+    await db.run(
+      "INSERT INTO admins (username, password_hash, full_name, created_at) VALUES (?, ?, ?, ?)",
+      ["admin", await hashPassword(String(config.adminCode)), fullName || "مدیر انجمن", nowISO()]
+    );
+    console.log("[bootstrap] مدیر پیش‌فرض با ADMIN_CODE ساخته شد.");
+    return;
+  }
+
+  if (config.nodeEnv === "production") {
+    throw new Error("هیچ مدیری در دیتابیس نیست و ADMIN_CODE هم تنظیم نشده است.");
+  }
+  console.warn("[bootstrap] هیچ مدیری ساخته نشد (ADMIN_CODE/ADMIN_USERNAME تنظیم نشده).");
 }
 
-// ───────────────── اجرای سرور ─────────────────
-async function start() {
+// ───────────────────────── راه‌اندازی سرور ─────────────────────────async function start() {
   try {
     await initDb();
     await bootstrapAdmin();
