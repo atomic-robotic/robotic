@@ -6,6 +6,17 @@ const { formatDate, formatDateTime } = require("../utils/date");
 
 const router = express.Router();
 
+// ───────────────── CORS (برای سایت استاتیک GitHub Pages) ─────────────────
+// داده‌های این API عمومی هستند؛ دامنه‌های دیگر (مثل github.io) مجازند بخوانند.
+router.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Max-Age", "86400");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 const STUDENT_COUNTS = `
   (SELECT COUNT(*) FROM participations p WHERE p.student_id = s.id) AS real_count,
   (SELECT COALESCE(SUM(m.count), 0) FROM manual_stats m WHERE m.student_id = s.id) AS manual_count,
@@ -17,6 +28,69 @@ const CONTEST_STATUS = "CASE c.status WHEN 'active' THEN 'active' ELSE c.status 
 router.get("/stats", async (req, res, next) => {
   try {
     res.json({ ok: true, stats: await publicStats() });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ───────────────── تنظیمات عمومی سایت (برای سایت استاتیک GitHub Pages) ─────────────────
+// فقط کلیدهایی که نمایش عمومی دارند برمی‌گردند؛ اطلاعات حساس (JWT و…) هرگز.
+const PUBLIC_SETTINGS_KEYS = [
+  "site_name",
+  "site_tagline",
+  "site_url",
+  "contact_address",
+  "contact_hours",
+  "contact_phone",
+  "contact_email",
+  "about_text",
+  "eng_tech_note",
+  "eng_tech_photo",
+  "eng_active_note",
+  "eng_active_photo",
+];
+
+router.get("/site", async (req, res, next) => {
+  try {
+    const rows = await db.all("SELECT key, value FROM settings");
+    const all = {};
+    for (const r of rows) all[r.key] = r.value;
+
+    const settings = {};
+    for (const k of PUBLIC_SETTINGS_KEYS) {
+      if (all[k] !== undefined) settings[k] = all[k];
+    }
+
+    // مهندسان ماه (فنی‌ترین / فعال‌ترین) — همراه با اطلاعات دانش‌آموز
+    const engCodes = [all.eng_tech_id, all.eng_active_id].filter(Boolean);
+    const engMap = {};
+    if (engCodes.length) {
+      const placeholders = engCodes.map(() => "?").join(",");
+      const engRows = await db.all(
+        `SELECT student_code, first_name, last_name, school, grade FROM students WHERE student_code IN (${placeholders})`,
+        engCodes
+      );
+      for (const r of engRows) {
+        engMap[r.student_code] = {
+          code: r.student_code,
+          name: `${r.first_name} ${r.last_name}`,
+          school: r.school,
+          grade: r.grade,
+        };
+      }
+    }
+    const pick = (idKey, noteKey, photoKey) => {
+      const id = all[idKey];
+      if (!id || !engMap[id]) return null;
+      return { ...engMap[id], note: all[noteKey] || "", photo: all[photoKey] || "" };
+    };
+
+    res.json({
+      ok: true,
+      settings,
+      engTech: pick("eng_tech_id", "eng_tech_note", "eng_tech_photo"),
+      engActive: pick("eng_active_id", "eng_active_note", "eng_active_photo"),
+    });
   } catch (err) {
     next(err);
   }

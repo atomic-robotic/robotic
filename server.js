@@ -105,7 +105,7 @@ async function bootstrapAdmin() {
       "INSERT INTO admins (username, password_hash, full_name, created_at) VALUES (?, ?, ?, ?)",
       [username, await hashPassword(password), fullName, nowISO()]
     );
-    console.log([bootstrap] مدیر «» ساخته شد.);
+    console.log(`[bootstrap] مدیر «${username}» ساخته شد.`);
     return;
   }
 
@@ -125,7 +125,8 @@ async function bootstrapAdmin() {
   console.warn("[bootstrap] هیچ مدیری ساخته نشد (ADMIN_CODE/ADMIN_USERNAME تنظیم نشده).");
 }
 
-// ───────────────────────── راه‌اندازی سرور ─────────────────────────async function start() {
+// ───────────────────────── راه‌اندازی سرور ─────────────────────────
+async function start() {
   try {
     await initDb();
     await bootstrapAdmin();

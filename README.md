@@ -123,9 +123,10 @@ git push -u origin main
 | متغیر | مقدار |
 |---|---|
 | `DATABASE_URL` | Connection string دیتابیس Neon |
-| `ADMIN_USERNAME` | نام کاربری مدیر |
-| `ADMIN_PASSWORD` | رمز عبور مدیر |
+| `ADMIN_CODE` | کد ورود مدیر (`139224`) |
 | `JWT_SECRET` | خودکار ساخته می‌شود (`generateValue: true`) |
+| `NODE_ENV` | `production` |
+| `TRUST_PROXY` | `1` |
 | `PORT` | توسط Render ست می‌شود (`10000`) |
 
 4. **Deploy** را بزنید — از این پس هر `git push` به‌صورت خودکار Deploy می‌شود
@@ -135,6 +136,24 @@ git push -u origin main
 - Start: `node server.js`
 - Health Check: `/healthz`
 
+### ۴) سایت عمومی روی GitHub Pages (فرانت‌اند)
+
+آدرس اصلی سایت، GitHub Pages است و داده‌ها را از API همان سرور Render می‌گیرد:
+
+- **فرانت‌اند (static)**: پوشه `docs/` → صفحات HTML + `js/site.js` که داده‌ها را با `fetch` از `API_BASE` می‌خواند
+- **بک‌اند + دیتابیس**: Render (Express) + Neon (PostgreSQL) — فقط API و پنل مدیریت
+- **پنل مدیریت**: روی همان Render در مسیر `/admin` (لینک «ورود مدیر» در منو)
+
+فعال‌سازی:
+1. در تنظیمات ریپوی گیت‌هاب → **Pages** → Source: `main` / `/docs`
+2. آدرس سایت: `https://<user>.github.io/<repo>/`
+3. اگر آدرس Render عوض شد، فقط `docs/js/config.js` را به‌روز کنید (`API_BASE` و `ADMIN_URL`)
+
+> API عمومی هدر `Access-Control-Allow-Origin: *` دارد تا صفحات GitHub Pages بتوانند
+> داده بخوانند؛ درخواست‌های ثبت‌نام/شرکت در مسابقه هم rate-limit دارند.
+> اگر Render در حالت استراحت باشد، انیمیشن «خط مونتاژ ربات» (زیر هدر) تا بیدار شدن
+> سرور نمایش داده می‌شود (تایمر ۶۰ ثانیه‌ای + دکمه تلاش دوباره).
+
 ### ⚙️ متغیرهای محیطی
 
 | متغیر | اجباری | پیش‌فرض | توضیح |
@@ -143,8 +162,7 @@ git push -u origin main
 | `NODE_ENV` | خیر | `development` | `production` در Render |
 | `DATABASE_URL` | خیر* | — | آدرس PostgreSQL/Neon |
 | `JWT_SECRET` | **بله** (prod) | — | رمز امضای نشست (حداقل ۳۲ کاراکتر) |
-| `ADMIN_USERNAME` | خیر** | — | نام کاربری اولین مدیر |
-| `ADMIN_PASSWORD` | خیر** | — | رمز اولین مدیر |
+| `ADMIN_CODE` | خیر** | `139224` | کد ورود مدیر (تنها راه ورود به پنل) |
 | `TRUST_PROXY` | خیر | `1` در prod | تعداد پروکسی جلوتر از سرور |
 | `SITE_URL` | خیر | — | آدرس دامنه برای سئو/کنالنیکال |
 | `COOKIE_NAME` | خیر | `rb_session` | نام کوکی نشست |
@@ -183,6 +201,12 @@ robotics-association/
 │   └── js/
 │       ├── main.js            # صفحه انتظار «خط مونتاژ ربات» + تعاملات
 │       └── admin/             # SPA پنل (ماژولار، بدون CDN)
+├── docs/                      # سایت استاتیک GitHub Pages (فرانت‌اند عمومی)
+│   ├── index.html             # صفحه اصلی (+ contests/honors/news/students/… )
+│   ├── css/main.css           # همان تم نارنجی/مشکی
+│   └── js/
+│       ├── config.js          # آدرس API بک‌اند (Render) و پنل مدیر
+│       └── site.js            # رندر صفحات از API + شل سایت + ثبت‌نام/شرکت
 └── data/                      # دیتابیس محلی (فقط dev، در Git نیست)
 ```
 
