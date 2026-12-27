@@ -481,10 +481,11 @@ router.post("/register", registerLimiter, async (req, res, next) => {
 
     const code = await nextStudentCode();
     const now = nowISO();
+    // نکته Postgres: مقدار boolean باید پارامتر باشد نه لیترال عددی (0/1)
     await db.run(
       `INSERT INTO students (student_code, first_name, last_name, school, grade, phone, notes, public_bio, public_enabled, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, '', '', 0, ?, ?)`,
-      [code, body.firstName, body.lastName, body.school, body.grade, body.phone, now, now]
+       VALUES (?, ?, ?, ?, ?, ?, '', '', ?, ?, ?)`,
+      [code, body.firstName, body.lastName, body.school, body.grade, body.phone, false, now, now]
     );
     const student = await db.get("SELECT * FROM students WHERE student_code = ?", [code]);
 
