@@ -4,5 +4,5 @@
 window.RB_CONFIG = {
   API_BASE: "https://robotic-sy4o.onrender.com/api",
   ADMIN_URL: "https://robotic-sy4o.onrender.com/admin",
-  SITE_URL: "https://behrad1392-1010.github.io/robotic/",
+  SITE_URL: "https://atomic-robotic.github.io/robotic/",
 };
