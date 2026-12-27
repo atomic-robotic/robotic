@@ -144,7 +144,8 @@ async function publicStats() {
       one("SELECT COUNT(*) AS c FROM contests WHERE status <> 'draft'"),
       one("SELECT COUNT(*) AS c FROM contests WHERE status = 'active'"),
       one("SELECT COUNT(*) AS c FROM contests WHERE status = 'ended'"),
-      one("SELECT COUNT(*) AS c FROM students WHERE public_enabled = TRUE"),
+      // «دانش‌آموز عضو» = همه ثبت‌نام‌شده‌ها (نمایش پروفایل عمومی جداست)
+      one("SELECT COUNT(*) AS c FROM students"),
       one("SELECT COUNT(DISTINCT student_id) AS c FROM participations"),
       one("SELECT COUNT(*) AS c FROM honors"),
       one("SELECT COUNT(*) AS c FROM announcements WHERE status = 'published'"),
