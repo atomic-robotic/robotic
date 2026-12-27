@@ -195,6 +195,7 @@
     }).join("");
     links += '<a href="' + esc(ADMIN_URL) + '" class="nav-admin-link">ورود مدیر</a>';
     return (
+      '<div class="site-credit">ساخته شده با عشق توسط <b>بهراد</b> <span class="credit-heart">❤</span> <b>سعید</b></div>' +
       '<header class="site-header" id="siteHeader"><div class="container header-inner">' +
       '<a class="brand" href="index.html" aria-label="انجمن رباتیک">' +
       brandMarkSVG(34) +
@@ -423,7 +424,6 @@
         '<section class="hero"><div class="container hero-inner"><div class="hero-content">' +
         '<span class="eyebrow">✦ پرتال رسمی مسابقات دانش‌آموزی</span>' +
         "<h1>آینده را با <span class=\"grad-text\">رباتیک</span> و <span class=\"grad-text\">هوش مصنوعی</span> بسازیم</h1>" +
-        '<div class="site-credit">ساخته شده با عشق توسط <b>بهراد</b> <span class="credit-heart">❤</span> <b>سعید</b></div>' +
         '<p class="hero-lead">در چالش‌های علمی <strong>' + esc(siteName) + "</strong> شرکت کنید، " +
         "سوابق حضور خود را دنبال کنید و نتایج داوری را با شناسه اختصاصی مشاهده نمایید.</p>" +
         '<div class="hero-actions">' +

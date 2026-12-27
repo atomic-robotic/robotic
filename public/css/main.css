@@ -131,17 +131,16 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .btn-lg { padding: .9em 2em; font-size: 1.03rem; }
 .btn-block { width: 100%; }
 
-/* ---------- نوار تشکر سازندگان (زیر تیتر صفحه اصلی) ---------- */
+/* ---------- نوار تشکر سازندگان (بالای هدر) ---------- */
 .site-credit {
-  display: inline-block;
-  margin-top: .7rem;
-  font-size: .85rem;
+  position: relative; z-index: 61;
+  text-align: center;
+  font-size: .8rem;
   letter-spacing: .01em;
-  padding: .35rem 1rem;
-  border-radius: 999px;
+  padding: .45rem .75rem;
   color: rgb(var(--c1-rgb) / .95);
-  background: linear-gradient(90deg, rgb(var(--c1-rgb) / .1), rgb(var(--c2-rgb) / .14), rgb(var(--c1-rgb) / .1));
-  border: 1px solid rgb(var(--c1-rgb) / .3);
+  background: linear-gradient(90deg, rgb(var(--c1-rgb) / .08), rgb(var(--c2-rgb) / .12), rgb(var(--c1-rgb) / .08));
+  border-bottom: 1px solid rgb(var(--c1-rgb) / .22);
 }
 .site-credit b { color: var(--text); font-weight: 700; }
 .site-credit .credit-heart { color: #f43f5e; margin: 0 .15em; }
